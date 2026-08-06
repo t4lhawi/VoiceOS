@@ -7,7 +7,6 @@
 class AudioCapture {
   public:
     bool begin() {
-        // Driver config — INMP441 outputs I2S standard, mono, 16-bit.
         i2s_config_t cfg = {
             .mode                 = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_RX),
             .sample_rate          = config::SAMPLE_RATE_HZ,

@@ -19,7 +19,6 @@ class STTService:
                 "GROQ_API_KEY is not set — copy .env.example to .env and "
                 "add your key from https://console.groq.com/keys"
             )
-        # Construct the client once so connection issues surface at boot.
         self._client = AsyncGroq(
             api_key=self._settings.groq_api_key,
             timeout=self._settings.groq_timeout_seconds,

@@ -66,7 +66,6 @@ class WsClient {
             case WStype_BIN:
             case WStype_PING:
             case WStype_PONG:
-                // Ignored in Phase 1.
                 break;
             case WStype_ERROR:
                 logger::logWarn(config::LOG_TAG, "WebSocket error event");

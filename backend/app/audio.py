@@ -44,13 +44,11 @@ class AudioBuffer:
         raw = self.get_bytes()
         if not raw:
             return np.zeros(0, dtype=np.float32)
-        # Ensure full frames so we don't mis-interpret tail padding.
         frame_size = self.channels * self.sample_width_bytes
         if len(raw) % frame_size != 0:
             raw = raw[: len(raw) - (len(raw) % frame_size)]
         samples = np.frombuffer(raw, dtype=np.int16)
         if self.channels > 1:
-            # Average down to mono (firmware sends mono by default).
             samples = samples.reshape(-1, self.channels).mean(axis=1)
         return samples.astype(np.float32) / 32768.0
 

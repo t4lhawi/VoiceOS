@@ -1,13 +1,3 @@
-/// VoiceOS — Phase 1
-///
-/// ESP32 firmware: button-press-driven voice capture streamed over
-/// WebSockets to a FastAPI / faster-whisper backend.
-///
-/// Flow:
-///   1. Press  → start streaming I2S frames as binary WS messages.
-///   2. Release → send a {"type":"stop"} control frame; backend
-///                transcribes and replies with {"type":"transcript"}.
-///   3. Transcript is printed on the Serial Monitor.
 #include <Arduino.h>
 #include <ArduinoJson.h>
 #include "soc/soc.h"
@@ -110,10 +100,6 @@ void pumpAudio() {
 // Arduino entry points
 // ---------------------------------------------------------------------
 void setup() {
-    // Run at 80 MHz instead of the default 240 MHz. The firmware is
-    // I/O-bound (I2S reads + WebSocket sends), not compute-bound, and
-    // the lower clock roughly halves the chip's current draw — which
-    // matters on a USB-powered dev board where brownouts are common.
     setCpuFrequencyMhz(80);
     
     WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0);

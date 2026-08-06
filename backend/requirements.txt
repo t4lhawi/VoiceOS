@@ -1,0 +1,17 @@
+# Web framework
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+websockets>=12.0
+
+# Data validation & settings
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Speech-to-text via Groq (replaces local faster-whisper)
+groq>=0.11.0
+
+# Audio handling
+numpy>=1.26.0
+
+# Environment / logging
+python-dotenv>=1.0.0
